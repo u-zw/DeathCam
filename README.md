@@ -69,7 +69,7 @@ Hunger and bubbles now show: the hotbar-hiding hook was cancelling the whole van
 ### 1.8.2
 The info panel speed now shows the real distance moved per tick, so it reads 0.00 when you stand still (before, a ghost read about 0.08 because gravity velocity was counted).
 
-### 1.9.0 - items in Second Chance
+### 1.9.0 - items in Super Death
 Super Death runs entirely on your client, and a client cannot create entities or run server-only logic, so not every item can work. What works: placing and mining blocks, pouring water/lava buckets, and eating food (hold right click for 32 ticks; refills Super Death hunger). What cannot: boats, minecarts, spawn eggs, projectiles (bows, snowballs, ender pearls...), armor stands, item frames, potions, milk, fish/mob buckets, bone meal, shears, brushes, hoe/axe/shovel right-click actions. Trying one shows a short message explaining why. A report of every item in the game (including modded ones) is written to `config/deathcam-items.txt` the first time you enter freecam. Errors in Super Death tool code are now caught and logged instead of being able to crash the game.
 
 ### 1.9.1 - animated hotbar selector
@@ -139,6 +139,36 @@ New "Hand" switch in the F10 menu (next to "HUD") hides the first-person hand an
 ### 1.13.3
 New "Return to death screen" keybind button in the F10 menu. It starts out following the vanilla inventory key (E), exactly as before; click it and press another key to use that instead, or press the inventory key again to go back to following it. It also appears under Controls, and Reset keybinds restores it.
 
+### 1.13.18
+- Boats: your ghost body now sits in the boat (riding pose, vanilla seat height). The "how to use" hint messages for boats and ghost placing are gone.
+
+### 1.13.17
+- Mouse look no longer cancels the player turn. It lets the turn run, then moves the rotation onto the ghost/freecam, so camera mods like Freelook that handle the mouse themselves can rotate their own view.
+
+### 1.13.16
+- Buckets: pouring and scooping now happen once per click. Holding right click used to pour the liquid straight back out after scooping it, leaving the bucket empty.
+
+### 1.13.15
+- Performance: explosion tracking scans a smaller area every 4th tick, the info panel only reformats text when the numbers change, block-edit upkeep runs less often with many edits, runaway fluid flow is capped, remembered containers are capped at 512 and snapshotted a few times a second.
+
+### 1.13.14
+- Containers (chests, barrels, shulker boxes, hoppers, furnaces...) you open are remembered until you leave the server. In Second Chance, right-click one to see what it held when you last opened it, and click a stack to take it locally. (A client cannot read unopened containers, so this only knows what you have seen.)
+
+### 1.13.13
+- Compatibility with camera mods (Freecam, Freelook): DeathCam no longer snatches the camera back from another mod, stops moving the ghost body from your keys while a foreign camera is active, and its mouse-look hook now runs after other mods hooking the same method.
+
+### 1.13.12
+- The equip-animation hook no longer depends on a game field being present (looked up by name, degrades safely).
+
+### 1.13.11
+- Burning now shows: flames on your screen in first person and on your ghost body in third person (F5).
+
+### 1.13.10
+- Poured water and lava now flow (water fast, lava slow), fall, and make stone/cobblestone/obsidian where they meet. Local only.
+
+### 1.13.9
+- Hotbar items are drawn one slot at a time, so a single failing stack can no longer hide the whole hotbar.
+
 ### 1.13.8
 - Swapping hotbar items now plays the vanilla equip animation (old item lowers, new one rises).
 
@@ -154,3 +184,25 @@ New "Return to death screen" keybind button in the F10 menu. It starts out follo
 ### 1.13.4
 - **Bubbles move in every reanimate state:** the air supply is now simulated whenever you are reanimated (it used to run only during Second Chance) and fed to the ghost body, so vanilla's bubble bar depletes and refills. Without Second Chance running out of air does no damage.
 - **Lava is no longer swimmable:** you wade through it slowly (Space still lifts you a little), you cannot sprint-swim or dive in it, and it halves your fall distance, like vanilla. Water is unchanged.
+
+### 1.13.24
+- Packets: while you are a ghost/freecam, vanilla attack/use clicks on blocks and entities are cancelled before they are sent, so the server never gets odd packets from your dead player for things that only exist on your screen.
+- Buckets: when you scoop a source back up, the liquid that flowed from it disappears too (unless another source keeps it alive).
+
+### 1.13.23
+- End crystals: crystal-speed mods (FastCrystal, MarlowCrystal, BetterHitReg, ...) removed a punched ghost crystal before it could explode, so it never hurt you. A placed crystal that disappears while you are near it is now set off like a punched one.
+
+### 1.13.22
+- Diagnostics: local blasts (end crystals, TNT) now write a "[deathcam] blast ..." line to the game log with distance, exposure and damage.
+
+### 1.13.21
+- Freelook compatibility: the camera is lent your LocalPlayer identity just while camera mods position it, and your player now always faces the same way as the ghost body. Fixes the frozen camera with DecentFreelook (which only acts when the camera entity is the LocalPlayer).
+
+### 1.13.20
+- Second Chance inventory guard: if anything other than DeathCam changes your local hotbar (a server inventory update, another mod), it is put back at once. Logs "[deathcam] something outside DeathCam changed the Second Chance inventory" the first time it happens.
+
+### 1.13.19
+End crystals can only be placed on obsidian, crying obsidian or bedrock; explosion exposure now uses vanilla's body-wide ray grid (crystals from their own position), so a crystal above you on a platform hits much less; and leaving Second Chance no longer leaves its item in your hand.
+
+### 1.13.25
+The Second Chance hotbar and drowning bubbles are vanilla's own again (the mod only feeds them the right data); the custom-drawn hotbar and bubbles are no longer used.
