@@ -36,12 +36,6 @@ DeathCam has three modes, each building on the one before. You never have to use
 | **Second Chance** | A client-side extra life: a copy of your gear, ten hearts, hunger, armor, potions and tools. | Practise the run back, or just play on while you wait to respawn. |
 
 You stay dead on the server the whole time. When you press the return key you land on the normal death screen and respawn as usual.
-
-**Words used in this guide**
-- *Client-side*: it only exists on your computer. The server never hears about it.
-- *Ghost*: your see-through stand-in body while you are reanimated.
-- *Vanilla*: how the unmodded game behaves. The mod copies vanilla's rules wherever it can.
-
 ---
 
 ## Installation
@@ -59,8 +53,6 @@ You stay dead on the server the whole time. When you press the return key you la
    - Click **Reanimate** to walk as a ghost.
    - Then turn on **Second Chance** for the extra life.
 4. Press `E` at any time to go back to the death screen and respawn normally.
-
-Tip: switch on **Death marker** in the menu to get a red beam that points to your body from anywhere.
 
 ## Controls
 
@@ -103,11 +95,6 @@ In freecam, open the F10 menu, type a player's name in the **Spectate** box (the
 - **Drop key:** `Q` throws one item of the slot you hold, `Ctrl+Q` the whole stack, with vanilla's throw velocity. Thrown items cannot be picked up again for two seconds. An item that does not fit in your inventory is thrown too.
 - **Item physics:** drops fall, bounce and slide with the game's own item physics, merge with other stacks within half a block, burn in lava (netherite items and nether stars survive), vanish in the void and despawn after five minutes.
 - **Block drops:** the tool matters. Silk Touch drops the block itself (and shears do for leaves), Fortune multiplies ore drops, leaves drop saplings, sticks and apples, gravel drops flint, and Efficiency and Aqua Affinity change how fast you mine.
-
-### Signs, books and maps
-- **Signs:** place one and the vanilla sign editor opens; right click an existing sign to edit it. Edits stay on your screen.
-- **Books:** right click a book and quill to write in it (Sign and close turns it into a written book); right click a written book to read it.
-- **Maps:** right click a filled map to view it full screen. The server only sends a map's pixels while you hold it or see it in a frame while alive, so a map you never saw may show up empty.
 
 ### Seeing other players' ghosts
 When you are dead and in freecam or reanimated, you can see other DeathCam users' reanimated ghosts on the same server, with their name, skin, pose and held item. It is purely visual: no hits, no items, nothing real changes.
@@ -169,48 +156,6 @@ All of this happens only on your screen:
 | Boats | Place on water, then right click to sail (`W/S` move, `A/D` steer, `Shift` to leave) |
 | Containers | Chests, barrels and the like you opened earlier can be viewed as you last saw them |
 | Anything else | `Shift` + right click places a client-side "ghost" copy. Punch it to pick it back up |
-
-### Potion effects
-Effects are read from the potion itself and shown in a list at the top right with their level and time left. Modelled like vanilla:
-
-| Effect | What it does |
-| --- | --- |
-| Speed / Slowness | +20% / -15% walking speed per level (Slowness VII freezes you) |
-| Haste / Mining Fatigue | Faster / much slower block breaking |
-| Strength / Weakness | +3 / -4 damage per level on your hits |
-| Instant Health / Instant Harming | Heal 4 / hurt 6 hit points, doubling each level |
-| Regeneration / Poison / Wither | Heal, hurt (poison never kills) or hurt (wither can kill) on vanilla's timing, faster at higher levels |
-| Resistance | 20% less damage per level (not against the void or starvation) |
-| Fire Resistance | No burning, no fire or lava damage |
-| Water Breathing / Conduit Power | Air never runs out underwater (Conduit Power also mines like Haste II) |
-| Jump Boost | Higher jumps and safer falls |
-| Slow Falling / Levitation | Floaty fall with no fall damage / drift upwards |
-| Dolphin's Grace | Faster swimming |
-| Absorption / Health Boost | Golden bonus hearts / extra hearts (a second row appears above ten) |
-| Hunger / Saturation | Faster hunger drain / refills food |
-| Invisibility | Your ghost body disappears |
-| Blindness | The screen goes dark |
-| Others (Luck, Nausea, Night Vision, Glowing, Darkness, omens, Weaving, Oozing, Infested, Wind Charged...) | Tracked and listed, but have no effect without a server |
-
-A totem of undying now clears your effects and gives Regeneration II, Absorption II and Fire Resistance like vanilla.
-
-### Terrain, elytra and combat
-Second Chance uses vanilla's numbers for the world around you:
-
-| Thing | What happens |
-| --- | --- |
-| Ladders, vines, scaffolding | Climb with forward or `Space`, hold `Shift` to stay put |
-| Cobwebs, sweet berry bushes | Slow you down a lot; falling into a cobweb cancels fall damage |
-| Honey block | Slows you, halves your jumps and lets you slide down its sides slowly |
-| Soul sand | Slows you |
-| Slime block, beds | Bounce you (slime cancels fall damage unless you crouch) |
-| Ice, packed ice, blue ice, slime | Real block friction: slippery on ice, sticky on slime |
-| Bubble columns | Magma lifts you, soul sand drags you down |
-| Elytra | Jump in mid-air while falling to glide. Look up to climb, down to dive. Firework rockets boost you. Wall crashes hurt, and the elytra wears down |
-| Boats on land | Slow on normal ground, very fast on ice |
-| Armor | Reduces damage and wears down. Protection, Fire/Blast/Projectile Protection, Feather Falling and Thorns count |
-| Shield | Hold right click to block melee hits and arrows from the front. Axes disable it for 5 seconds |
-| Weapons | Sharpness, Fire Aspect, Knockback, Looting, sword sweep attacks (Sweeping Edge) and extra knockback when sprinting. Tools, weapons and bows lose durability (Unbreaking counts) |
 
 ### Item report
 The first time you enter freecam the mod writes `config/deathcam-items.txt`, listing every registered item (including modded ones) and what it can do in Second Chance.
