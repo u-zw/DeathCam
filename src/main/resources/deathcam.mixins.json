@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "dev.deathcam.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "DeathScreenMixin",
+    "EntityMixin",
+    "ItemInHandRendererMixin",
+    "GuiMixin",
+    "ExperienceBarMixin",
+    "LivingEntityMixin",
+    "NameTagMixin",
+    "AbstractClientPlayerMixin",
+    "ReanimateHudMixin",
+    "ExplosionMixin",
+    "EntityRendererMixin",
+    "CameraLendMixin",
+    "CameraLendRestoreMixin",
+    "ClientSendMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
